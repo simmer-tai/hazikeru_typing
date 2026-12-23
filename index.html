@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじけるタイピング</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%23ff6b35'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=DotGothic16&family=M+PLUS+Rounded+1c:wght@500;800&family=Shippori+Mincho+B1:wght@800&family=M+PLUS+1+Code:wght@500&family=Tilt+Neon&family=Yuji+Syuku&family=Yusei+Magic&family=Zen+Kaku+Gothic+New:wght@400;700&family=Zen+Maru+Gothic:wght@500&display=swap">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/theme-panel.css">
+<link rel="stylesheet" href="styles/moods.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas> <!-- さざなみのときは、この下に 3D 用の canvas が入る -->
+
+<header>
+  <div class="group" id="modes" role="group" aria-label="モード">
+    <button data-mode="ja">日本語</button>
+    <button data-mode="en">English</button>
+    <button data-mode="easy">ゆるく</button>
+    <button data-mode="free">なんでも</button>
+  </div>
+  <div class="group" role="group" aria-label="サウンドと設定">
+    <button id="toggle-sfx">打鍵音</button>
+    <button id="toggle-bgm">BGM</button>
+    <button id="open-theme" aria-expanded="false" aria-controls="theme-panel">設定</button>
+  </div>
+</header>
+
+<main id="word">
+  <p id="reading"></p>
+  <h1 id="text"></h1>
+  <p id="keys"></p>
+  <p id="next"></p>
+</main>
+
+<footer>
+  <p><b id="stat-session">0</b> 打</p>
+  <p><b id="stat-speed">0.0</b> 打/秒</p>
+  <p>累計 <b id="stat-total">0</b> 打</p>
+</footer>
+
+<!-- 中身は src/ui/theme-panel.js が作る -->
+<aside id="theme-panel" aria-label="設定" hidden></aside>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

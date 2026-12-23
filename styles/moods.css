@@ -1,0 +1,156 @@
+/* 雰囲気ごとの文字とボタンの装飾。<html data-mood="..."> で切り替わる */
+
+/* ---- ネオン ---- */
+/* お題は中が空洞のネオン管。打つ文字は消灯した管で、打つと1文字ずつ点灯する */
+[data-mood="neon"] #text {
+  color: transparent;
+  -webkit-text-stroke: max(1.5px, .022em) var(--ink);
+  text-shadow: 0 0 .05em var(--glow), 0 0 .16em var(--glow), 0 0 .5em var(--glow);
+}
+[data-mood="neon"] #keys span { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ink) 50%, var(--bg)); }
+[data-mood="neon"] #keys .now { -webkit-text-stroke-color: var(--ink); text-decoration-color: var(--glow); }
+[data-mood="neon"] #keys .done {
+  opacity: 1; color: var(--ink); -webkit-text-stroke: 0;
+  text-shadow: 0 0 .08em var(--glow), 0 0 .25em var(--glow), 0 0 .7em var(--glow);
+}
+[data-mood="neon"] :is(#reading, #next) { letter-spacing: .12em; }
+[data-mood="neon"] footer b { text-shadow: 0 0 10px var(--glow), 0 0 22px var(--glow); }
+[data-mood="neon"] header button { border: 1.5px solid transparent; }
+[data-mood="neon"] header button[aria-pressed="true"] {
+  background: transparent; color: var(--ink); border-color: var(--glow);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--glow) 60%, transparent); text-shadow: 0 0 10px var(--glow);
+}
+
+/* ---- ドット ---- */
+[data-mood="dot"] body { font-family: "DotGothic16", monospace; font-weight: 400; }
+[data-mood="dot"] #stage { image-rendering: pixelated; }
+[data-mood="dot"] :is(#text, #keys) { text-shadow: .06em .06em 0 var(--shade); -webkit-text-stroke: .025em currentColor; }
+[data-mood="dot"] footer b { font-weight: 400; font-size: 22px; }
+[data-mood="dot"] :is(#stat-session, #stat-speed, #stat-total) { font-family: inherit; }
+[data-mood="dot"] header button {
+  border-radius: 0;
+  clip-path: polygon(0 6px, 3px 6px, 3px 3px, 6px 3px, 6px 0, calc(100% - 6px) 0, calc(100% - 6px) 3px, calc(100% - 3px) 3px, calc(100% - 3px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 3px) calc(100% - 6px), calc(100% - 3px) calc(100% - 3px), calc(100% - 6px) calc(100% - 3px), calc(100% - 6px) 100%, 6px 100%, 6px calc(100% - 3px), 3px calc(100% - 3px), 3px calc(100% - 6px), 0 calc(100% - 6px));
+}
+[data-mood="dot"] header button:focus-visible { outline: 0; box-shadow: inset 0 0 0 6px var(--shade); }
+
+/* ---- 製図 ---- */
+/* お題の下に、両端に目盛りのついた寸法線 */
+[data-mood="blueprint"] :is(#text, .plain #keys) { position: relative; }
+[data-mood="blueprint"] #text::after {
+  content: ""; position: absolute; inset: auto 0 -.06em; height: 12px;
+  background: linear-gradient(var(--ink), var(--ink)) 0 50% / 100% 1px, linear-gradient(var(--ink), var(--ink)) 0 0 / 1px 100%, linear-gradient(var(--ink), var(--ink)) 100% 0 / 1px 100%;
+  background-repeat: no-repeat; opacity: .6;
+}
+[data-mood="blueprint"] .free #text::after { display: none; }
+[data-mood="blueprint"] body, [data-mood="blueprint"] footer b { font-family: "M PLUS 1 Code", monospace; }
+[data-mood="blueprint"] header button { border-radius: 0; border: 1px solid transparent; }
+[data-mood="blueprint"] header button[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 14%, transparent); color: var(--ink); border-color: var(--ink); }
+
+/* ---- 墨と和紙 ---- */
+[data-mood="sumi"] body { font-family: "Shippori Mincho B1", "Yu Mincho", serif; font-weight: 800; }
+[data-mood="sumi"] header button { border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px; }
+[data-mood="sumi"] #keys { letter-spacing: .04em; }
+[data-mood="sumi"] #keys .now { text-decoration-color: var(--glow); }
+
+/* ---- ガラス ---- */
+[data-mood="glass"] #text { text-shadow: 0 .02em .12em color-mix(in srgb, var(--bg) 80%, transparent); }
+[data-mood="glass"] header button { border: 1px solid transparent; }
+[data-mood="glass"] header button[aria-pressed="true"] {
+  background: color-mix(in srgb, #fff 38%, transparent); color: var(--ink); border-color: #fffc;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--ink) 14%, transparent), inset 0 1px 0 #fff;
+}
+
+/* ---- 宇宙 ---- */
+[data-mood="space"] #text { text-shadow: 0 0 .35em color-mix(in srgb, var(--ink) 35%, transparent); }
+[data-mood="space"] #keys { letter-spacing: .08em; }
+[data-mood="space"] header button { border: 1px solid transparent; }
+[data-mood="space"] header button[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); border-color: color-mix(in srgb, var(--ink) 55%, transparent); }
+
+/* ---- 深海 ---- */
+[data-mood="deep"] #text { text-shadow: 0 0 .3em color-mix(in srgb, var(--glow) 60%, transparent); }
+[data-mood="deep"] header button { border: 1px solid transparent; }
+[data-mood="deep"] header button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--glow) 18%, transparent); color: var(--ink); border-color: color-mix(in srgb, var(--glow) 60%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-mood="deep"] main { animation: drift 7s ease-in-out infinite; }
+  @keyframes drift { 25% { translate: 3px -5px; } 50% { translate: 0 -1px; } 75% { translate: -3px 4px; } }
+}
+
+/* ---- 活版印刷 ---- */
+[data-mood="press"] body { font-family: "Shippori Mincho B1", "Yu Mincho", serif; font-weight: 800; }
+/* 2色目の版がわずかにずれ、インクがところどころかすれる */
+[data-mood="press"] :is(#text, .plain #keys) {
+  text-shadow: .03em .022em 0 color-mix(in srgb, var(--glow) 60%, transparent);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 6 0 0 -1.15'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-mood="press"] header button { border-radius: 2px; border: 1px solid transparent; }
+[data-mood="press"] header button[aria-pressed="true"] { box-shadow: 2px 2px 0 var(--glow); }
+
+/* ---- 3D の雰囲気 (さざなみ・トンネル・草原) ---- */
+/* 景色は #stage のすぐ下に敷く canvas に描く (src/render/three/) */
+#stage-3d { position: fixed; left: 0; top: 0; display: none; }
+[data-dim="3"] #stage-3d { display: block; }
+[data-dim="3"] header button { background: color-mix(in srgb, var(--bg) 80%, transparent); }
+[data-dim="3"] header button[aria-pressed="true"] { background: var(--ink); }
+
+/* ---- メニューの見本カード ---- */
+#theme-panel .moods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+#theme-panel .moods button { height: 92px; padding: 6px 2px; border-radius: 16px; font-size: 14px; }
+#theme-panel .moods b { display: block; font-size: 36px; line-height: 1.25; }
+#theme-panel .moods button[aria-pressed="true"] { outline: 3px solid #161616; outline-offset: 2px; }
+#theme-panel .moods .pop { background: #ff6b35; color: #2b0a00; font-weight: 800; }
+#theme-panel .moods .neon {
+  background: linear-gradient(#fff2 1px, #0000 1px) 0 -1px / 100% 15px, linear-gradient(90deg, #fff2 1px, #0000 1px) -1px 0 / 15px 100%, #050505;
+  color: #fff; font-weight: 500; text-shadow: 0 0 6px #ff2d9b, 0 0 18px #ff2d9b;
+}
+#theme-panel .moods .neon b { color: transparent; -webkit-text-stroke: 1.5px #fff; }
+#theme-panel .moods .dot {
+  background: conic-gradient(#8aa80c 25%, #9bbc0f 0 50%, #8aa80c 0 75%, #9bbc0f 0) 0 0 / 8px 8px;
+  color: #0f380f; font-family: "DotGothic16", monospace; border-radius: 0;
+}
+#theme-panel .moods .dot b { text-shadow: 3px 3px 0 #6f8c08; }
+#theme-panel .moods .blueprint {
+  background: linear-gradient(#fff3 1px, #0000 1px) 0 -1px / 100% 12px, linear-gradient(90deg, #fff3 1px, #0000 1px) -1px 0 / 12px 100%, #12459c;
+  color: #fff; font-family: "M PLUS 1 Code", monospace; font-weight: 500; border-radius: 0;
+}
+#theme-panel .moods .sumi { background: radial-gradient(circle at 78% 20%, #c2321f 0 9px, #0000 10px), #f3ecdb; color: #1e1a17; font-family: "Shippori Mincho B1", serif; font-weight: 800; }
+#theme-panel .moods .sumi b { font-family: "Yuji Syuku", serif; font-weight: 400; }
+#theme-panel .moods .glass {
+  background: radial-gradient(circle at 20% 20%, #ff86adb0, #0000 60%), radial-gradient(circle at 85% 30%, #5bb4ffb0, #0000 60%), radial-gradient(circle at 50% 100%, #ffc94db0, #0000 60%), #e3ecf7;
+  color: #1c2b45; font-family: "Zen Maru Gothic", sans-serif; font-weight: 500; box-shadow: inset 0 0 0 1.5px #fffc;
+}
+#theme-panel .moods .space {
+  background: radial-gradient(circle at 82% 26%, #ff9a62 0 8px, #0000 9px), radial-gradient(circle at 18% 28%, #fff 0 1px, #0000 1.6px), radial-gradient(circle at 34% 80%, #fff 0 1px, #0000 1.6px),
+    radial-gradient(circle at 70% 66%, #fff 0 .8px, #0000 1.4px), radial-gradient(circle at 10% 64%, #fffa 0 .8px, #0000 1.4px), radial-gradient(circle at 20% 100%, #6aa8ff50, #0000 70%), #05060f;
+  color: #eef2ff; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 400;
+}
+#theme-panel .moods .deep {
+  background: linear-gradient(105deg, #0000 22%, #bff6ff30 30% 36%, #0000 46%, #0000 56%, #bff6ff24 62% 66%, #0000 76%), radial-gradient(circle at 84% 72%, #0000 0 6px, #7ff0f0 6.5px 7.5px, #0000 8px), radial-gradient(circle at 16% 60%, #0000 0 3.5px, #7ff0f0 4px 5px, #0000 5.5px), linear-gradient(#12617a, #02121d);
+  color: #e2fbff; font-family: "Zen Maru Gothic", sans-serif; font-weight: 500;
+}
+#theme-panel .moods .press {
+  background: linear-gradient(135deg, #f2e8d2 62%, #f2e8d200 95%), radial-gradient(#c8402c 0 2px, #0000 2.5px) 0 0 / 7px 7px, #f2e8d2;
+  color: #23211f; font-family: "Shippori Mincho B1", serif; font-weight: 800; border-radius: 2px;
+}
+#theme-panel .moods .press b { text-shadow: 1.5px 1px 0 #c8402c99; }
+#theme-panel .moods .tunnel {
+  background:
+    radial-gradient(circle, #0a0c1c 0 20px, #0000 21px), radial-gradient(circle, #0000 27px, #0a0c1c 28px 29px, #0000 30px), radial-gradient(circle, #0000 40px, #0a0c1c 41px 43px, #0000 44px),
+    repeating-conic-gradient(from 4deg, #0a0c1c 0 2deg, #0000 3deg 30deg), conic-gradient(from 30deg, #20243e 0 60deg, #ff4f7b 0 90deg, #262b48 0 180deg, #3fd6ff 0 210deg, #20243e 0 300deg, #ffb443 0 330deg, #262b48 0);
+  color: #f2f5ff; font-family: "Zen Kaku Gothic New", sans-serif; font-weight: 700; text-shadow: 0 0 6px #0a0c1c, 0 0 3px #0a0c1c;
+}
+#theme-panel .moods .meadow {
+  background:
+    radial-gradient(circle at 16% 82%, #ff86a8 0 4px, #0000 5px), radial-gradient(circle at 82% 88%, #ffd24f 0 4px, #0000 5px), radial-gradient(circle at 92% 72%, #fff 0 3px, #0000 4px),
+    radial-gradient(circle at 80% 24%, #fff 0 9px, #0000 10px), radial-gradient(ellipse at 30% 130%, #7cc65c 58%, #0000 59%), radial-gradient(ellipse at 90% 130%, #9ad67c 56%, #0000 57%), linear-gradient(#bfe5f6, #eef9fd);
+  color: #15364a; font-family: "Zen Maru Gothic", sans-serif; font-weight: 700;
+}
+#theme-panel .moods .ripple {
+  background:
+    radial-gradient(circle at 78% 30%, #fff9 0 2px, #0000 5px), radial-gradient(circle at 80% 34%, #ff6a4d 0 11px, #0000 12px),
+    linear-gradient(#0000 88%, #2a252330 88%) 0 0 / 18px 18px, linear-gradient(90deg, #0000 88%, #2a252330 88%) 0 0 / 18px 18px,
+    radial-gradient(circle at 80% 34%, #0000 20px, #fff 34px, #d9d0c6 48px, #f3efe9 64px);
+  color: #2a2523; font-weight: 800;
+}

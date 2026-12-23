@@ -1,0 +1,68 @@
+/* 色と書体は src/theme/ のテーマが実行時に上書きする */
+:root { --bg: #ff6b35; --ink: #2b0a00; --font: "M PLUS Rounded 1c"; --weight: 800; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 16px/1.4 "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif;
+  transition: color .35s;
+  user-select: none;
+}
+p, h1 { margin: 0; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; }
+
+header, footer {
+  position: fixed; left: 0; right: 0;
+  display: flex; flex-wrap: wrap; gap: 8px 16px;
+  padding: 16px clamp(16px, 3vw, 32px);
+}
+header { top: 0; justify-content: space-between; z-index: 2; }
+.group { display: flex; gap: 4px; }
+button {
+  min-height: 44px; padding: 0 16px;
+  border: 0; border-radius: 22px;
+  background: transparent; color: inherit;
+  font: inherit; white-space: nowrap; cursor: pointer;
+  transition: background .2s, color .35s;
+}
+button:hover { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+#toggle-sfx[aria-pressed="false"], #toggle-bgm[aria-pressed="false"] { text-decoration: line-through; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+footer { top: 68px; justify-content: flex-start; pointer-events: none; gap: 4px 24px; }
+footer b { font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
+
+#word {
+  position: fixed; inset: 0 0 26% 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  container-type: size; /* 文字サイズはメニューを除いた広さに合わせる */
+  font-family: var(--font), sans-serif;
+  padding: 100px 16px 0;
+  text-align: center; pointer-events: none;
+}
+#reading { font-size: clamp(16px, 2.2vw, 22px); min-height: 1.4em; }
+#text {
+  font-weight: var(--weight); line-height: 1.15; white-space: nowrap;
+  font-size: min(104px, 24cqh, calc(92cqw / var(--text-len, 4)));
+}
+#keys {
+  margin-top: 3cqh; font-weight: var(--weight); line-height: 1.2; white-space: nowrap;
+  font-size: min(56px, 15cqh, calc(92cqw / var(--key-len, 8) / .66));
+}
+#keys span { display: inline-block; }
+#keys .done { opacity: .22; }
+#keys .now { text-decoration: underline; text-decoration-thickness: .1em; text-underline-offset: .18em; }
+#next { margin-top: 4cqh; font-size: 18px; min-height: 1.4em; opacity: .75; }
+.free #text { font-size: min(70cqh, 60cqw); line-height: 1; }
+.free #reading, .free #keys { display: none; }
+.plain #reading, .plain #text { display: none; }
+.plain #keys { margin: 0; font-size: min(104px, 24cqh, calc(92cqw / var(--key-len, 8) / .66)); }
+/* 狭い画面ではボタンが2段になるので、打鍵数をその下へ */
+@media (max-width: 600px) {
+  footer { top: 116px; }
+  button { padding: 0 11px; }
+}

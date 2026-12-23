@@ -1,0 +1,96 @@
+/* 作った配色が読みにくくても操作できるよう、メニュー自体の色は固定 */
+:root { --panel: 340px; }
+#theme-panel {
+  position: fixed; inset: 0 0 0 auto; z-index: 3;
+  width: var(--panel); padding: 0 20px 32px;
+  overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; color: #161616; color-scheme: light;
+  font-family: "M PLUS Rounded 1c", "Yu Gothic UI", sans-serif; font-weight: 500;
+  animation: panel-in .25s cubic-bezier(.2, .9, .3, 1);
+}
+#theme-panel[hidden] { display: none; }
+@keyframes panel-in { from { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { #theme-panel { animation: none; } }
+
+/* 開いている間はゲームを左に寄せ、打ちながら試せるようにする */
+.theming #stage { width: calc(100% - var(--panel)); }
+.theming #word, .theming header, .theming footer { right: var(--panel); }
+
+#theme-panel h2 { margin: 0; font-size: 22px; font-weight: 800; }
+#theme-panel h3 { margin: 26px 0 8px; font-size: 16px; font-weight: 800; }
+#theme-panel .top { position: sticky; top: 0; z-index: 1; margin: 0 -20px; padding: 12px 20px 0; background: #fff; border-bottom: 1px solid #0002; }
+#theme-panel .tabs { display: flex; margin: 4px -8px 0; }
+#theme-panel .tabs button { flex: auto; padding: 0 8px; border-radius: 0; background: none; font-weight: 800; color: #6a6a66; border-bottom: 3px solid transparent; }
+#theme-panel .tabs button:hover { color: #161616; background: none; }
+#theme-panel .tabs button[aria-selected="true"] { color: #161616; border-color: #161616; }
+#theme-panel .tabs button:focus-visible { outline-offset: -4px; }
+/* 2D / 3D の切り替え */
+#theme-panel .dims { display: flex; gap: 4px; margin-top: 14px; padding: 4px; border-radius: 24px; background: #efefec; }
+#theme-panel .dims button { flex: 1; min-height: 40px; border-radius: 20px; background: none; font-weight: 800; color: #6a6a66; }
+#theme-panel .dims button:hover { color: #161616; background: none; }
+#theme-panel .dims button[aria-selected="true"] { background: #fff; color: #161616; box-shadow: 0 1px 4px #0003; }
+#theme-panel details { margin-top: 12px; border-top: 1px solid #0002; }
+#theme-panel summary { min-height: 44px; padding: 11px 0; font-weight: 800; cursor: pointer; }
+#theme-panel details h3 { margin-top: 18px; }
+#theme-panel .reset { margin-top: 28px; }
+#theme-panel .bar { display: flex; justify-content: space-between; align-items: center; }
+#theme-panel .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+#theme-panel button { color: #161616; background: #efefec; transition: background .15s; }
+#theme-panel button:hover:enabled { background: #e0e0db; }
+#theme-panel button:disabled { opacity: .4; cursor: default; }
+#theme-panel button[aria-pressed="true"] { background: #161616; color: #fff; }
+#theme-panel :focus-visible { outline: 3px solid #161616; outline-offset: 2px; }
+
+#theme-panel .palettes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+#theme-panel .palettes button {
+  height: 62px; padding: 6px; border-radius: 14px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  background: var(--p-bg); color: var(--p-ink); font-weight: 800;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+#theme-panel .palettes button:hover { background: var(--p-bg); transform: translateY(-2px); }
+#theme-panel .palettes button[aria-pressed="true"] { background: var(--p-bg); color: var(--p-ink); outline: 3px solid #161616; outline-offset: 2px; }
+#theme-panel .dots { display: flex; gap: 2px; }
+#theme-panel .dots i { width: 9px; height: 9px; border-radius: 50%; }
+
+#theme-panel .colors { display: flex; flex-wrap: wrap; gap: 14px 12px; align-items: flex-end; }
+#theme-panel .swatch { position: relative; font-size: 14px; text-align: center; }
+#theme-panel input[type="color"] {
+  display: block; width: 52px; height: 52px; padding: 0; margin: 0 auto 4px;
+  border: 0; border-radius: 50%; background: none; cursor: pointer;
+  box-shadow: 0 0 0 1px #0003;
+}
+#theme-panel input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+#theme-panel input[type="color"]::-webkit-color-swatch { border: 0; border-radius: 50%; }
+#theme-panel input[type="color"]::-moz-color-swatch { border: 0; border-radius: 50%; }
+#theme-panel .balls input[type="color"] { margin: 0; }
+#theme-panel .remove {
+  position: absolute; top: -8px; right: -8px;
+  min-height: 0; width: 24px; height: 24px; padding: 0; line-height: 1;
+  background: #161616; color: #fff; border: 2px solid #fff;
+}
+#theme-panel .remove:hover { background: #c4231a; }
+#theme-panel .add { width: 52px; height: 52px; padding: 0; border-radius: 50%; font-size: 24px; }
+#theme-panel .warn { margin: 10px 0; font-size: 14px; color: #b3180f; }
+
+#theme-panel .choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+#theme-panel .choices button { height: 70px; padding: 4px 0; border-radius: 14px; font-size: 13px; }
+#theme-panel .choices svg { display: block; width: 28px; height: 28px; margin: 0 auto 4px; fill: currentColor; }
+#theme-panel .fonts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#theme-panel .switches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#theme-panel .switches b { display: block; font-size: 16px; font-weight: 800; white-space: nowrap; }
+#theme-panel .fonts b { display: block; font-size: 22px; line-height: 1.3; }
+
+#theme-panel label.slider { display: block; margin-top: 12px; }
+#theme-panel label.slider span { display: flex; justify-content: space-between; }
+#theme-panel input[type="range"] { width: 100%; height: 28px; margin: 0; accent-color: #161616; }
+#theme-panel label.check { display: flex; gap: 10px; align-items: center; min-height: 44px; margin-top: 8px; cursor: pointer; }
+#theme-panel label.check input { width: 20px; height: 20px; accent-color: #161616; }
+
+@media (max-width: 720px) {
+  #theme-panel { inset: auto 0 0 0; width: auto; height: 48vh; border-radius: 22px 22px 0 0; }
+  @keyframes panel-in { from { transform: translateY(100%); } }
+  .theming #stage { width: 100%; height: 52vh; }
+  .theming #word, .theming header, .theming footer { right: 0; }
+  .theming #word { bottom: 56vh; }
+}
