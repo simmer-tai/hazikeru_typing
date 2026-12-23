@@ -41,6 +41,6 @@ export const CONFIG = {
     decayPerSecond: 0.05,
   },
   music: { bpm: 100, volume: 0.5 },
-  sfx: { volume: 0.7 },  // スイッチの種類や音階の強さは設定メニュー (src/audio/sound-settings.js)
+  sfx: { volume: 0.7, keys: 0.76 }, // keys はキースイッチの音。種類や大きさは設定メニュー (src/audio/sound-settings.js)
   freeWordLength: 8,     // 「なんでも」モードで何打ごとに区切り演出を出すか
 };

@@ -35,7 +35,7 @@ export class Sfx {
     const { click, pitch, room } = this.sound;
     if (!click) return;
     const v = pitch * (0.93 + Math.random() * 0.14); // 毎回わずかに変えて機械的な単調さを避ける
-    const out = room ? [e.sfx, e.room] : e.sfx;
+    const out = room ? [e.keys, e.room] : e.keys;
     e.setRoom(room);
     for (const { hz, type, q, tone, to, gain, ms, at = 0 } of SWITCHES[this.sound.switch][part]) {
       const common = { at: e.ctx.currentTime + at / 1000, gain: gain * click, decay: ms / 1000 };

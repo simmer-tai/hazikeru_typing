@@ -2,6 +2,15 @@
 import { CONFIG } from '../config.js';
 import { VOICES } from './voices.js';
 
+/** 大きすぎる波の頭を、割れないように滑らかに丸める。KNEE まではそのまま通す */
+const KNEE = 0.7;
+const RANGE = 16; // 受け付ける大きさの上限
+const softClip = Float32Array.from({ length: 8193 }, (_, i) => {
+  const x = (i / 4096 - 1) * RANGE;
+  const over = Math.abs(x) - KNEE;
+  return over <= 0 ? x : Math.sign(x) * (KNEE + (1 - KNEE) * Math.tanh(over / (1 - KNEE)));
+});
+
 export class AudioEngine {
   ctx = null;
   voice = VOICES.pop; // 雰囲気ごとの音色
@@ -15,9 +24,14 @@ export class AudioEngine {
     }
     const ctx = (this.ctx = new AudioContext({ latencyHint: 'interactive' }));
     const limiter = new DynamicsCompressorNode(ctx, { threshold: -14, ratio: 8, attack: 0.002, release: 0.15 });
-    limiter.connect(ctx.destination);
+    const out = new GainNode(ctx, { gain: 1 / RANGE });
+    out.connect(new WaveShaperNode(ctx, { curve: softClip })).connect(ctx.destination);
+    limiter.connect(out);
     this.sfx = new GainNode(ctx, { gain: 0 });
     this.bgm = new GainNode(ctx, { gain: 0 });
+    // キーの音は limiter を通さない。大きくしても抑えられず、BGM も引っ込まない
+    this.keys = new GainNode(ctx, { gain: 0 });
+    this.keys.connect(out);
     this.sfx.connect(limiter);
     this.bgm.connect(limiter);
 
@@ -41,7 +55,7 @@ export class AudioEngine {
       for (let i = 0; i < length; i++) wave[i] = (Math.random() * 2 - 1) * (1 - i / length) ** 4;
     }
     this.room = new GainNode(ctx, { gain: 0 });
-    this.room.connect(new ConvolverNode(ctx, { buffer: impulse })).connect(this.sfx);
+    this.room.connect(new ConvolverNode(ctx, { buffer: impulse })).connect(this.keys);
     this.applyEnabled();
   }
   /** 部屋の響きの量 (0-1) */
@@ -55,6 +69,7 @@ export class AudioEngine {
     if (!this.ctx) return;
     const t = this.ctx.currentTime;
     this.sfx.gain.setTargetAtTime(this.enabled.sfx ? CONFIG.sfx.volume : 0, t, 0.03);
+    this.keys.gain.setTargetAtTime(this.enabled.sfx ? CONFIG.sfx.keys : 0, t, 0.03);
     this.bgm.gain.setTargetAtTime(this.enabled.bgm ? CONFIG.music.volume : 0, t, 0.1);
   }
 

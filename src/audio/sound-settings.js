@@ -2,7 +2,7 @@
 import { SWITCHES } from './switches.js';
 
 export const SOUND_SLIDERS = {
-  click: { label: 'スイッチの音の大きさ', min: 0, max: 2, step: 0.05, value: 1 },
+  click: { label: 'スイッチの音の大きさ', min: 0, max: 5, step: 0.05, value: 1 },
   pitch: { label: 'スイッチの音の高さ', min: 0.5, max: 1.8, step: 0.05, value: 1 },
   room: { label: '部屋の響き', min: 0, max: 1, step: 0.05, value: 0 },
   note: { label: '重なる音階の大きさ', min: 0, max: 1, step: 0.05, value: 0.35 },
